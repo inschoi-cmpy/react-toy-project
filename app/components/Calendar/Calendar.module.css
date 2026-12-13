@@ -1,0 +1,248 @@
+/* 화면: S-02 캘린더 (월 보기와 선택한 날짜의 목록) */
+.calendarScreen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  /* 하단 탭에 목록이 가려지지 않게 한다 */
+  padding-bottom: calc(var(--height-bottom-nav) + env(safe-area-inset-bottom));
+  background: var(--color-surface-muted);
+}
+
+.calendarHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  padding: env(safe-area-inset-top) 8px 0 12px;
+  background: var(--color-surface);
+}
+
+.calendarTitle {
+  font-size: 18px;
+}
+
+/* 연·월 선택 창을 여는 버튼 */
+.titleButton {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: var(--size-touch);
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.monthNav {
+  display: flex;
+}
+
+.quickBar {
+  display: flex;
+  gap: 8px;
+  padding: 0 20px 12px;
+  background: var(--color-surface);
+}
+
+.quickButton {
+  height: var(--size-touch);
+  padding: 0 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 22px;
+  background: var(--color-surface);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.calendarPanel {
+  padding: 0 8px 8px;
+  border-bottom: 1px solid var(--color-divider);
+  background: var(--color-surface);
+}
+
+.weekdays,
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.weekdays {
+  padding: 4px 0;
+  color: var(--color-text-sub);
+  font-size: 12px;
+}
+
+.weekday {
+  text-align: center;
+}
+
+/* 날짜 칸: 상태는 속성으로 표시한다
+   선택 = aria-pressed, 오늘 = aria-current, 이번 달이 아닌 날 = data-outside */
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.dayNumber {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 15px;
+}
+
+.day[data-outside='true'] .dayNumber {
+  color: var(--color-border-input);
+}
+
+.day[aria-current='date'] .dayNumber {
+  border: 2px solid var(--color-primary);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+/* 선택이 오늘보다 우선한다 */
+.day[aria-pressed='true'] .dayNumber {
+  border: 2px solid var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-surface);
+  font-weight: 700;
+}
+
+.day:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+/* 날짜 아래 표시: 점(일반), 별(중요), +n(3개 초과) */
+.dayMarks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 10px;
+}
+
+.mark {
+  width: 6px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--mark-color);
+}
+
+.markStar {
+  fill: var(--mark-color);
+}
+
+.mark[data-category='contract'],
+.markStar[data-category='contract'] {
+  --mark-color: var(--color-category-contract);
+}
+
+.mark[data-category='option'],
+.markStar[data-category='option'] {
+  --mark-color: var(--color-category-option);
+}
+
+.mark[data-category='loan'],
+.markStar[data-category='loan'] {
+  --mark-color: var(--color-category-loan);
+}
+
+.mark[data-category='movein'],
+.markStar[data-category='movein'] {
+  --mark-color: var(--color-category-movein);
+}
+
+.mark[data-category='etc'],
+.markStar[data-category='etc'] {
+  --mark-color: var(--color-category-etc);
+}
+
+.markMore {
+  color: var(--color-text-body);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 10px;
+}
+
+/* 선택한 날짜의 목록. 항목 모양은 ItemList.module.css를 쓴다 */
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 16px 16px;
+}
+
+.detailHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 4px;
+}
+
+.detailTitle {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.detailDday {
+  color: var(--color-primary);
+  font-size: 13px;
+}
+
+.detailDday[data-tone='past'] {
+  color: var(--color-text-sub);
+}
+
+.addButton {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-touch);
+  height: var(--size-touch);
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: var(--color-primary);
+  color: var(--color-surface);
+  cursor: pointer;
+}
+
+.addButton:active {
+  background: var(--color-primary-strong);
+}
+
+.detailEmpty {
+  padding: 24px 16px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text-sub);
+  font-size: 14px;
+  text-align: center;
+}
+
+.titleButton:focus-visible,
+.quickButton:focus-visible,
+.addButton:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}

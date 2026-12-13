@@ -1,0 +1,294 @@
+/* 화면: S-03 일정 목록 */
+.listScreen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  /* 하단 탭과 + 버튼에 마지막 항목이 가려지지 않게 한다 */
+  padding-bottom: calc(var(--height-bottom-nav) + 88px + env(safe-area-inset-bottom));
+  background: var(--color-surface-muted);
+}
+
+.listHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  padding: env(safe-area-inset-top) 8px 0 20px;
+  background: var(--color-surface);
+}
+
+.listTitle {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.filterButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--size-touch);
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filterButton[data-active='true'] {
+  color: var(--color-primary);
+}
+
+.filterBar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 20px 12px;
+  border-bottom: 1px solid var(--color-divider);
+  background: var(--color-surface);
+}
+
+/* 유형 필터: aria-pressed로 선택 상태를 표시한다 */
+.typeFilter {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+}
+
+.typeFilterButton {
+  height: var(--size-touch);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-sub);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.typeFilterButton[aria-pressed='true'] {
+  background: var(--color-surface);
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.16);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+/* 적용 중인 카테고리 필터 */
+.activeFilter {
+  display: flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 8px;
+  height: var(--size-touch);
+  padding: 0 14px;
+  border: 1px solid var(--color-primary);
+  border-radius: 22px;
+  background: var(--color-selected);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.listBody {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 16px;
+}
+
+.listSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.listSectionTitle {
+  padding: 0 4px;
+  color: var(--color-text-body);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.listSectionTitle[data-tone='overdue'] {
+  color: var(--color-danger);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 항목: li의 data-status 하나로 모양이 정해진다 */
+.listItem {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 72px;
+  padding: 8px 12px 8px 4px;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.itemCheck,
+.itemIcon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-touch);
+  height: var(--size-touch);
+}
+
+.itemCheck {
+  cursor: pointer;
+}
+
+.itemCheckbox {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--color-primary);
+}
+
+.itemIcon {
+  color: var(--color-text-sub);
+}
+
+.itemLink {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: var(--size-touch);
+  color: inherit;
+  text-decoration: none;
+}
+
+.itemMain {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.itemTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.itemTitle {
+  overflow: hidden;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.itemStar {
+  flex: none;
+  fill: var(--color-star);
+}
+
+.itemMeta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text-sub);
+  font-size: 13px;
+}
+
+.itemDday {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  color: var(--color-primary);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.itemDdaySub {
+  font-size: 12px;
+}
+
+.listItem[data-status='upcoming'] .itemDdaySub {
+  color: var(--color-text-sub);
+  font-weight: 400;
+}
+
+.listItem[data-status='overdue'] {
+  border-color: var(--color-danger-border);
+}
+
+.listItem[data-status='overdue'] .itemDday {
+  color: var(--color-danger);
+}
+
+.listItem[data-status='ongoing'] .itemDday {
+  color: var(--color-success);
+}
+
+.listItem[data-status='today'] .itemDday {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.listItem[data-status='done'] {
+  background: var(--color-surface-subtle);
+}
+
+.listItem[data-status='done'] .itemCheckbox {
+  accent-color: var(--color-text-sub);
+}
+
+.listItem[data-status='done'] .itemTitle {
+  color: var(--color-text-sub);
+  font-weight: 400;
+  text-decoration: line-through;
+}
+
+.listItem[data-status='done'] .itemDday {
+  color: var(--color-text-sub);
+  font-weight: 400;
+}
+
+/* 완료·지난 항목 펼치기 */
+.doneToggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--size-control);
+  padding: 0 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-body);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.doneToggle[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+.filterButton:focus-visible,
+.typeFilterButton:focus-visible,
+.activeFilter:focus-visible,
+.itemCheckbox:focus-visible,
+.itemLink:focus-visible,
+.doneToggle:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}

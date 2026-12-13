@@ -1,0 +1,83 @@
+/* 공통: 버튼 */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--size-button);
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.buttonSmall {
+  min-height: var(--size-touch);
+}
+
+.buttonPrimary {
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.buttonPrimary:active {
+  background: var(--color-primary-strong);
+}
+
+.buttonDanger {
+  background: var(--color-danger);
+  color: var(--color-surface);
+}
+
+.buttonDanger:active {
+  background: var(--color-danger-strong);
+}
+
+.buttonOutline {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.buttonDangerOutline {
+  border-color: var(--color-danger);
+  background: var(--color-surface);
+  color: var(--color-danger);
+}
+
+.buttonOutline:active,
+.buttonDangerOutline:active {
+  background: var(--color-surface-muted);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.button:focus-visible,
+.iconButton:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* 같은 너비 버튼 2개를 한 줄에 배치 */
+.buttonRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-touch);
+  height: var(--size-touch);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  cursor: pointer;
+}

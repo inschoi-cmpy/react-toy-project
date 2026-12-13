@@ -1,0 +1,87 @@
+/* 화면: S-02 연·월 선택 창 (아래에서 올라오는 <dialog>) */
+.picker {
+  width: 100%;
+  max-width: 480px;
+  margin: auto auto 0;
+  padding: 12px 20px calc(32px + env(safe-area-inset-bottom));
+  border: 0;
+  border-radius: 16px 16px 0 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+/* display는 [open]에만 지정한다 */
+.picker[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.picker::backdrop {
+  background: rgba(17, 24, 39, 0.5);
+}
+
+.pickerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pickerTitle {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.yearTabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+}
+
+.yearTab {
+  height: var(--size-touch);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-sub);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.yearTab[aria-pressed='true'] {
+  background: var(--color-surface);
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.16);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.monthGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.monthOption {
+  height: var(--size-button);
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.monthOption[aria-pressed='true'] {
+  border: 2px solid var(--color-primary);
+  background: var(--color-selected);
+  font-weight: 700;
+}
+
+.yearTab:focus-visible,
+.monthOption:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}

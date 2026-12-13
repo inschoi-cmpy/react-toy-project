@@ -1,0 +1,56 @@
+/* 화면: S-03 필터 창 (아래에서 올라오는 <dialog>) */
+.sheet {
+  width: 100%;
+  max-width: 480px;
+  margin: auto auto 0;
+  padding: 12px 20px calc(32px + env(safe-area-inset-bottom));
+  border: 0;
+  border-radius: 16px 16px 0 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+/* display는 [open]에만 지정한다 */
+.sheet[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.sheet::backdrop {
+  background: rgba(17, 24, 39, 0.5);
+}
+
+.sheetHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sheetTitle {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.sheetToggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  padding: 0 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.sheetCheckbox {
+  width: 24px;
+  height: 24px;
+  accent-color: var(--color-primary);
+}
+
+.sheetActions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 8px;
+}

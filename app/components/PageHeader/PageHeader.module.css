@@ -1,0 +1,14 @@
+/* 공통: 상단 헤더 */
+.pageHeader {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 56px;
+  padding: env(safe-area-inset-top) 8px 0;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.pageHeaderTitle {
+  font-size: 18px;
+  font-weight: 700;
+}

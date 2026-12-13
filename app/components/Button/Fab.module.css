@@ -1,0 +1,29 @@
+/* 공통: 화면 오른쪽 아래 + 버튼 */
+.fab {
+  position: fixed;
+  z-index: 10;
+  /* 넓은 화면에서도 앱 틀(480px) 안에 둔다 */
+  right: max(20px, calc(50% - 220px));
+  bottom: calc(var(--height-bottom-nav) + 16px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 4px 12px rgba(17, 24, 39, 0.24);
+  color: var(--color-surface);
+  cursor: pointer;
+}
+
+.fab:active {
+  background: var(--color-primary-strong);
+}
+
+.fab:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
