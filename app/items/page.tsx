@@ -10,29 +10,30 @@ import ScheduleItemList from "../components/ItemList/ItemList";
 import FabButton from '../components/Button/FabButton';
 import Button from '../components/Button/Button';
 import FilterModal, { Filter, DEFAULT_FILTER } from '../components/BottomModal/FilterModal';
+import BottomNav from '../components/BottomNav/BottomNav';
 
 import { loadJsonFromLocalStorage, saveJsonToLocalStorage } from '../util/LocalStorageUtil';
 import { entriesOf } from '../util/RecordUtil';
 import { getTodayString } from '../util/DateUtil';
 
 import { TODO_LIST_STORAGE_KEY } from '../constants/storagekey';
-import { CategoryKey } from '../constants/category';
 import { SECTION, SectionKey } from '../constants/section';
+import type { Item } from '../types/item';
 
-interface Item {
-  id: string;
-  type: 'event' | 'task';
-  title: string;
-  category: CategoryKey;
-  dueDate?: string;
-  dueTime?: string;
-  startDate?: string;
-  endDate?: string;
-  startTime?: string;
-  memo?: string;
-  important: boolean;
-  completed: boolean;
-};
+// interface Item {
+//   id: string;
+//   type: 'event' | 'task';
+//   title: string;
+//   category: CategoryKey;
+//   dueDate?: string;
+//   dueTime?: string;
+//   startDate?: string;
+//   endDate?: string;
+//   startTime?: string;
+//   memo?: string;
+//   important: boolean;
+//   completed: boolean;
+// };
 
 function getTargetDate(item:Item): string {
   const date = item.type === 'task' ? item.dueDate : (item.endDate || item.startDate);
@@ -78,7 +79,7 @@ export default function ScheduleItems() {
   const modalRef = useRef<HTMLDialogElement>(null); //modal
   const [filterType, setFilterType] = useState<'all' | 'event' | 'task'>('all');
   const [filter, setFilter] = useState<Filter>(DEFAULT_FILTER);
-  const [ItemList, setItemList] = useState<Item[]>([]);
+  const [itemList, setItemList] = useState<Item[]>([]);
   const [today, setToday] = useState('');
   const [isDoneOpen, setIsDoneOpen] = useState(false);
 
@@ -96,7 +97,7 @@ export default function ScheduleItems() {
 
   //type필터/정렬
   const filterTypeList = useMemo(
-    () => ItemList
+    () => itemList
     .filter((item) => filterType === 'all' || item.type === filterType)
     .filter((item) => filter.category === 'all' || item.category === filter.category)
     .sort((a_item,b_item) => {
@@ -109,7 +110,7 @@ export default function ScheduleItems() {
 
       return a_date.localeCompare(b_date);
     }),
-  [ItemList, filterType, filter]);
+  [itemList, filterType, filter]);
 
   //{section:[], ...}
   const groupSections = useMemo(() => groupBySection(filterTypeList, today), [filterTypeList, today]);
@@ -122,7 +123,7 @@ export default function ScheduleItems() {
   };
 
   const handleCheckedComplete = (id:string) => {
-    const changeList = ItemList.map((item) => item.id === id ? {...item, completed : !item.completed} : item);
+    const changeList = itemList.map((item) => item.id === id ? {...item, completed : !item.completed} : item);
     saveJsonToLocalStorage(TODO_LIST_STORAGE_KEY, changeList);
     setItemList(changeList);
   };
@@ -147,14 +148,14 @@ export default function ScheduleItems() {
       </div>
 
       <main className={styles.listBody}>
-        {ItemList.length < 1 &&
+        {itemList.length < 1 &&
           <div className={emptyStyles.empty}>
             <p className={emptyStyles.emptyTitle}>등록한 일정이 없어요</p>
             <p className={emptyStyles.emptyText}>옵션 선택 마감일부터 등록해 보세요.</p>
             <Button type='button' variant='primary' onClick={() => router.push('/items/new')}>일정 등록</Button>
           </div>
         }
-        {ItemList.length > 0 && visibleCount < 1 && 
+        {itemList.length > 0 && visibleCount < 1 && 
           <div className={emptyStyles.empty}>
             <p className={emptyStyles.emptyTitle}>조건에 맞는 항목이 없어요</p>
             <p className={emptyStyles.emptyText}>유형이나 카테고리를 바꿔 보세요.</p>
@@ -188,9 +189,10 @@ export default function ScheduleItems() {
       </main>
     </div>
     <FilterModal key={JSON.stringify(filter)} ref={modalRef} value={filter} onApply={handleFilterApply} onClose={() => modalRef.current?.close()}/>
-    {ItemList.length > 0 &&
+    {itemList.length > 0 &&
     <FabButton href="/items/new"/>
     }
+    <BottomNav />
     </>
   );
 }
