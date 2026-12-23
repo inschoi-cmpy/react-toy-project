@@ -17,6 +17,7 @@ import { entriesOf } from '../../util/RecordUtil';
 import { TODO_LIST_STORAGE_KEY } from '../../constants/storagekey';
 import { CATEGORY, CategoryKey } from '../../constants/category';
 
+import type { Item, ItemForm } from '../../types/item';
 type ItemFormProps = {
   mode: 'add' | 'edit';
 };
@@ -28,23 +29,23 @@ type InputError = {
   endDate?: boolean;
 };
 
-interface ItemForm {
-  type: 'event' | 'task';
-  title: string;
-  category: CategoryKey;
-  dueDate?: string;
-  dueTime?: string;
-  startDate?: string;
-  endDate?: string;
-  startTime?: string;
-  memo?: string;
-  important: boolean;
-  completed: boolean;
-};
+// interface ItemForm {
+//   type: 'event' | 'task';
+//   title: string;
+//   category: CategoryKey;
+//   dueDate?: string;
+//   dueTime?: string;
+//   startDate?: string;
+//   endDate?: string;
+//   startTime?: string;
+//   memo?: string;
+//   important: boolean;
+//   completed: boolean;
+// };
 
-interface Item extends ItemForm {
-  id: string;
-}
+// interface Item extends ItemForm {
+//   id: string;
+// }
 
 const DefaultItemForm: ItemForm = {
   type: 'task',
