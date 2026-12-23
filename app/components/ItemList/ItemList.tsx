@@ -11,6 +11,8 @@ import { formatWithDayjs, formatDDay } from '../../util/DateUtil';
 import { CATEGORY, CategoryKey } from '../../constants/category';
 import { SectionKey } from '../../constants/section';
 
+import type { Item } from '../../types/item';
+
 type ItemsProps = {
   items: Item[];
   section: SectionKey;
@@ -18,26 +20,25 @@ type ItemsProps = {
   onCheckedComplete: (id:string) => void;
 };
 
-interface Item {
-  id: string;
-  type: 'event' | 'task';
-  title: string;
-  category: CategoryKey;
-  dueDate?: string;
-  dueTime?: string;
-  startDate?: string;
-  endDate?: string;
-  startTime?: string;
-  memo?: string;
-  important: boolean;
-  completed: boolean;
-};
+// interface Item {
+//   id: string;
+//   type: 'event' | 'task';
+//   title: string;
+//   category: CategoryKey;
+//   dueDate?: string;
+//   dueTime?: string;
+//   startDate?: string;
+//   endDate?: string;
+//   startTime?: string;
+//   memo?: string;
+//   important: boolean;
+//   completed: boolean;
+// };
 
 function getTargetDate(item:Item): string {
   const date = item.type === 'task' ? item.dueDate : (item.endDate || item.startDate);
   return !date ? '' : date;
 }
-
 //list D-day 표기
 function getDdayLabel(item:Item, today:string): ReactNode{
   const renderLabel = () => {
@@ -58,7 +59,6 @@ function getDdayLabel(item:Item, today:string): ReactNode{
   };
   return renderLabel();
 }
-
 function getDataStatus(section:SectionKey, item:Item, today:string): string {
   const isToday = getTargetDate(item) === today;
   const isRangeDate = item.type === 'event' && !!item.startDate && !!item.endDate && (item.startDate < today && item.endDate >= today);
