@@ -30,6 +30,10 @@ export function getDate(date: DateInput): number | null {
   return dayjs(date).date();
 }
 
+export function getLastDay(date: DateInput): string {
+  return formatDate(dayjs(date).endOf('month'));
+}
+
 /**
  * 두 날짜가 같은 단위인지 비교
  */
@@ -77,7 +81,6 @@ if (!dateStr) return '';
 
   const isAfterCurrentYear = (parsed.year() > dayjs().year()) || (parsed.year() < dayjs().year());
   const formatPattern = isAfterCurrentYear ? 'YY.MM.DD (dd)' : 'MM.DD (dd)';
-
   return parsed.format(formatPattern);
 }
 
