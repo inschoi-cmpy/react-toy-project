@@ -1,11 +1,12 @@
 'use client';
 
-import { useState, useEffect, useMemo, useRef } from 'react';
+import { useState, useLayoutEffect, useMemo, useRef } from 'react';
 
 import styles from '../components/Calendar/Calendar.module.css';
 
-import { getTodayString, formatDate, addDate, getCalendarDays, getMonth, getDate, isSameDate } from '../util/DateUtil';
-import { loadJsonFromLocalStorage, saveJsonToLocalStorage } from '../util/LocalStorageUtil';
+import { formatDate, addDate, getCalendarDays, getMonth, getDate, isSameDate } from '../util/DateUtil';
+import { saveJsonToLocalStorage } from '../util/LocalStorageUtil';
+import { useItemList, useToday } from '../util/useLocalStorage';
 import { TODO_LIST_STORAGE_KEY } from '../constants/storagekey';
 
 import IconButton from '../components/Button/IconButton';
@@ -27,10 +28,12 @@ export function isItemOnDate(item:Item, date:string): boolean{
 
 export default function ItemFormPage() {
   const modalRef = useRef<HTMLDialogElement>(null); //modal
-  const [today, setToday] = useState('');
-  const [selected, setSelected] = useState('');
-  const [baseDay, setBaseDay] = useState('');
-  const [itemList, setItemList] = useState<Item[]>([]);
+  const today = useToday();
+  const itemList = useItemList();
+  const [pickedDay, setSelected] = useState(''); //빈 값이면 아직 고르기 전
+  const [pickedBaseDay, setBaseDay] = useState('');
+  const selected = pickedDay || today; //고르기 전에는 오늘
+  const baseDay = pickedBaseDay || today;
 
   const MAX_MARKS = 4;
   const SHOW_MARKS = 3;
@@ -60,14 +63,16 @@ export default function ItemFormPage() {
     //   if(!a_date && !b_date) return 0;
     //   if(!a_date) return -1;
     //   if(!b_date) return 1;
+
     //   return a_date.localeCompare(b_date);
     // })
     , [itemList, selected]);
 
   const handleCheckedComplete = (id:string) => {
     const changeList = itemList.map((item) => item.id === id ? {...item, completed : !item.completed} : item);
-    saveJsonToLocalStorage(TODO_LIST_STORAGE_KEY, changeList);
-    setItemList(changeList);
+    if(!saveJsonToLocalStorage(TODO_LIST_STORAGE_KEY, changeList)){
+      alert('저장하지 못했어요. 다시 시도해 주세요.');
+    }
   };
   
   const handlePickerApply = (date:string) => {
@@ -75,17 +80,13 @@ export default function ItemFormPage() {
     modalRef.current?.close();
   };
 
-  useEffect(() => {
-    const todayStr = getTodayString();
-    setToday(todayStr);
-    setSelected(todayStr);
-    setBaseDay(todayStr);
-    const loadItems = loadJsonFromLocalStorage<Item[]>(TODO_LIST_STORAGE_KEY, []);
-
-    if(loadItems){
-      setItemList(loadItems);
-    } 
-  },[]);
+  //화면을 나가면 선택한 날짜를 비워서, 돌아왔을 때 오늘부터 보여준다
+  useLayoutEffect(() => {
+    return () => {
+      setSelected('');
+      setBaseDay('');
+    };
+  }, []);
 
   return (
     <>
@@ -135,7 +136,7 @@ export default function ItemFormPage() {
                 className={styles.day}
                 type="button"
                 aria-pressed={isSameDate(d, selected)}
-                aria-current={isSameDate(d, today)}
+                aria-current={isSameDate(d, today) ? 'date' : undefined}
                 data-outside={getMonth(d) !== getMonth(baseDay)}
                 onClick={() => { handleDayChange(d); }}
               >
@@ -169,7 +170,7 @@ export default function ItemFormPage() {
         <p className={styles.detailEmpty}>이 날짜에 등록한 항목이 없어요</p>
         }
         { scheduleItemList.length > 0 && 
-        <ScheduleItemList items={scheduleItemList} section={'later'} today={today} onCheckedComplete={handleCheckedComplete}></ScheduleItemList>
+        <ScheduleItemList items={scheduleItemList} today={today} onCheckedComplete={handleCheckedComplete}></ScheduleItemList>
         }
       </main>
 

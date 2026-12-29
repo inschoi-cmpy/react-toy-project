@@ -4,7 +4,7 @@ import BackButton from '../Button/BackButton';
 import { ReactNode } from 'react';
 
 type HeaderProps = {
-  buttonFlag?: Boolean;
+  buttonFlag?: boolean;
   backConfirm?: {title:string, description:string};
   children: ReactNode;
 }

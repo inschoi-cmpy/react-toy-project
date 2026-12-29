@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useLayoutEffect, ChangeEvent, SubmitEvent, useRef } from 'react';
+import { useState, useLayoutEffect, ChangeEvent, SubmitEvent, useRef } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 
 import styles from './ItemForm.module.css';
@@ -12,12 +12,14 @@ import ItemButton from '../Button/Button';
 import ConfirmModal from '../Modal/Modal';
 
 import { saveJsonToLocalStorage, loadJsonFromLocalStorage } from '../../util/LocalStorageUtil';
+import { useItemList } from '../../util/useLocalStorage';
 import { entriesOf } from '../../util/RecordUtil';
 
 import { TODO_LIST_STORAGE_KEY } from '../../constants/storagekey';
 import { CATEGORY, CategoryKey } from '../../constants/category';
 
 import type { Item, ItemForm } from '../../types/item';
+
 type ItemFormProps = {
   mode: 'add' | 'edit';
 };
@@ -66,7 +68,9 @@ export default function ItemFormPage({ mode }:ItemFormProps) {
   const modalRef = useRef<HTMLDialogElement>(null); //modal
   const { id } = useParams<{id: string}>(); //param
   const isEdit = id !== undefined && mode === 'edit';
-  const [itemForm, setItemForm] = useState<ItemForm>(DefaultItemForm);
+  const savedItem = useItemList().find((item) => isEdit && item.id === id); //수정할 항목
+  const [changes, setChanges] = useState<Partial<ItemForm>>({}); //사용자가 바꾼 값만 보관
+  const itemForm: ItemForm = { ...DefaultItemForm, ...savedItem, ...changes }; //뒤에 있는 값이 우선
   const [inputError, setInputError] = useState<InputError>({
     title: false,
     dueDate: false,
@@ -79,7 +83,7 @@ export default function ItemFormPage({ mode }:ItemFormProps) {
     const { name, value, type} = e.target;
     const changeValue = type === 'checkbox' ? (e.target as HTMLInputElement).checked : value;
 
-    setItemForm((prev) => ({ ...prev, [name]: changeValue}));
+    setChanges((prev) => ({ ...prev, [name]: changeValue}));
   };
 
   //등록/수정 이벤트
@@ -92,19 +96,25 @@ export default function ItemFormPage({ mode }:ItemFormProps) {
 
     const items = loadJsonFromLocalStorage<Item[]>(TODO_LIST_STORAGE_KEY, []);
     console.log(items);
+    let isSaved = false;
 
     if(isEdit){ //edit
       const changeItems = items.map((item) => item.id === id ? {...item, ...itemForm} : item);
 
-      saveJsonToLocalStorage(TODO_LIST_STORAGE_KEY, changeItems);
+      isSaved = saveJsonToLocalStorage(TODO_LIST_STORAGE_KEY, changeItems);
     }else{ //add
       const newItem: Item = {
         id: crypto.randomUUID(),
         ...itemForm
       };
-      saveJsonToLocalStorage(TODO_LIST_STORAGE_KEY, [...items, newItem]);
+      isSaved = saveJsonToLocalStorage(TODO_LIST_STORAGE_KEY, [...items, newItem]);
     }
-    
+
+    if(!isSaved){
+      alert('저장하지 못했어요. 다시 시도해 주세요.');
+      return;
+    }
+
     alert('save complete');
     router.push('/items'); //home 이동
   };
@@ -114,33 +124,24 @@ export default function ItemFormPage({ mode }:ItemFormProps) {
     const oldItems = loadJsonFromLocalStorage<Item[]>(TODO_LIST_STORAGE_KEY, []);
     const changeItems = oldItems.filter((item) => item.id !== id);
 
-    saveJsonToLocalStorage(TODO_LIST_STORAGE_KEY, changeItems);
+    if(!saveJsonToLocalStorage(TODO_LIST_STORAGE_KEY, changeItems)){
+      alert('삭제하지 못했어요. 다시 시도해 주세요.');
+      return;
+    }
 
+    setChanges(itemForm); //목록에서 지워져도 이동하기 전까지 화면의 내용을 유지한다
     alert('delete complete');
 
     modalRef.current?.close();
     router.push('/items'); //home 이동
   };
 
+  //화면을 나가면 저장하지 않은 입력값을 비운다
   useLayoutEffect(() => {
-    return () => {
-      if (!isEdit) setItemForm(DefaultItemForm);
-    };
+    return () => setChanges({});
   }, []);
 
-  useEffect(() => {
-    if(!isEdit) return;
-
-    const loadItems = loadJsonFromLocalStorage<Item[]>(TODO_LIST_STORAGE_KEY, []);
-    const item = loadItems.find((item) => item.id === id);
-    console.log(item);
-
-    if(item){
-      setItemForm(item);
-    } 
-  },[]);
-
-  function checkValidation(): Boolean{
+  function checkValidation(): boolean{
     const errors: InputError = {
       title: !itemForm.title.trim(),
       dueDate: itemForm.type === 'task' && !itemForm.dueDate,
