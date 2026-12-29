@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>홈</title>
+  <link rel="stylesheet" href="../app/styles/tokens.css">
+  <link rel="stylesheet" href="../app/styles/base.css">
+  <link rel="stylesheet" href="../app/components/Button/Button.module.css">
+  <link rel="stylesheet" href="../app/components/ItemForm/ItemForm.module.css">
+  <link rel="stylesheet" href="../app/components/ItemList/ItemList.module.css">
+  <link rel="stylesheet" href="../app/components/Home/Home.module.css">
+  <link rel="stylesheet" href="../app/components/Button/Fab.module.css">
+  <link rel="stylesheet" href="../app/components/BottomNav/BottomNav.module.css">
+</head>
+<body>
+  <div class="appShell">
+    <div class="homeScreen">
+      <header class="homeHeader">
+        <h1 class="homeTitle">우리 집 입주</h1>
+      </header>
+
+      <main class="homeBody">
+        <section class="ddayCard" aria-label="입주 D-day">
+          <p class="ddayDate">입주일 · 2029.10.20 (토)</p>
+          <p class="ddayValue">
+            <strong class="ddayNumber">D-1055</strong>
+            <span class="ddayMonths">34개월 남음</span>
+          </p>
+        </section>
+
+        <section class="homeSection">
+          <h2 class="homeSectionTitle" data-tone="overdue">지난 할일 2</h2>
+          <ul class="list">
+            <li class="listItem" data-status="overdue">
+              <label class="itemCheck">
+                <input class="itemCheckbox" type="checkbox" aria-label="발코니 확장 서류 제출 완료">
+              </label>
+              <a class="itemLink" href="#">
+                <span class="itemMain">
+                  <span class="itemTitleRow">
+                    <span class="itemTitle">발코니 확장 서류 제출</span>
+                  </span>
+                  <span class="itemMeta">
+                    <span class="chipDot" data-category="option" aria-hidden="true"></span>
+                    옵션 · 11.25 (수)
+                  </span>
+                </span>
+                <span class="itemDday">
+                  <span>D+5</span>
+                  <span class="itemDdaySub">지남</span>
+                </span>
+              </a>
+            </li>
+            <li class="listItem" data-status="overdue">
+              <label class="itemCheck">
+                <input class="itemCheckbox" type="checkbox" aria-label="대출 상담 예약 완료">
+              </label>
+              <a class="itemLink" href="#">
+                <span class="itemMain">
+                  <span class="itemTitleRow">
+                    <span class="itemTitle">대출 상담 예약</span>
+                  </span>
+                  <span class="itemMeta">
+                    <span class="chipDot" data-category="loan" aria-hidden="true"></span>
+                    대출 · 11.27 (금)
+                  </span>
+                </span>
+                <span class="itemDday">
+                  <span>D+3</span>
+                  <span class="itemDdaySub">지남</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <section class="homeSection">
+          <h2 class="homeSectionTitle">다가오는 일정</h2>
+          <ul class="list">
+            <li class="listItem" data-status="ongoing">
+              <span class="itemIcon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="일정"><path d="M5 5h14a1 1 0 011 1v13a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1zM4 10h16M8 3v4M16 3v4"/></svg>
+              </span>
+              <a class="itemLink" href="#">
+                <span class="itemMain">
+                  <span class="itemTitleRow">
+                    <span class="itemTitle">옵션 전시관 운영</span>
+                  </span>
+                  <span class="itemMeta">
+                    <span class="chipDot" data-category="option" aria-hidden="true"></span>
+                    옵션 · 11.25 ~ 12.2
+                  </span>
+                </span>
+                <span class="itemDday">
+                  <span>진행 중</span>
+                  <span class="itemDdaySub">종료 D-2</span>
+                </span>
+              </a>
+            </li>
+            <li class="listItem" data-status="today">
+              <label class="itemCheck">
+                <input class="itemCheckbox" type="checkbox" aria-label="계약서 사본 스캔 완료">
+              </label>
+              <a class="itemLink" href="#">
+                <span class="itemMain">
+                  <span class="itemTitleRow">
+                    <span class="itemTitle">계약서 사본 스캔</span>
+                  </span>
+                  <span class="itemMeta">
+                    <span class="chipDot" data-category="contract" aria-hidden="true"></span>
+                    계약 · 11.30 (월)
+                  </span>
+                </span>
+                <span class="itemDday">
+                  <span>D-DAY</span>
+                </span>
+              </a>
+            </li>
+            <li class="listItem" data-status="upcoming">
+              <span class="itemIcon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="일정"><path d="M5 5h14a1 1 0 011 1v13a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1zM4 10h16M8 3v4M16 3v4"/></svg>
+              </span>
+              <a class="itemLink" href="#">
+                <span class="itemMain">
+                  <span class="itemTitleRow">
+                    <span class="itemTitle">옵션 상담 방문</span>
+                    <svg class="itemStar" width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="중요"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6-4.5-4.2 6.1-.8z"/></svg>
+                  </span>
+                  <span class="itemMeta">
+                    <span class="chipDot" data-category="option" aria-hidden="true"></span>
+                    옵션 · 12.12 (토) 14:00
+                  </span>
+                </span>
+                <span class="itemDday">
+                  <span>D-12</span>
+                </span>
+              </a>
+            </li>
+            <li class="listItem" data-status="upcoming">
+              <label class="itemCheck">
+                <input class="itemCheckbox" type="checkbox" aria-label="옵션 선택 마감 완료">
+              </label>
+              <a class="itemLink" href="#">
+                <span class="itemMain">
+                  <span class="itemTitleRow">
+                    <span class="itemTitle">옵션 선택 마감</span>
+                    <svg class="itemStar" width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="중요"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6-4.5-4.2 6.1-.8z"/></svg>
+                  </span>
+                  <span class="itemMeta">
+                    <span class="chipDot" data-category="option" aria-hidden="true"></span>
+                    옵션 · 12.18 (금)
+                  </span>
+                </span>
+                <span class="itemDday">
+                  <span>D-18</span>
+                </span>
+              </a>
+            </li>
+            <li class="listItem" data-status="upcoming">
+              <label class="itemCheck">
+                <input class="itemCheckbox" type="checkbox" aria-label="중도금 대출 서류 준비 완료">
+              </label>
+              <a class="itemLink" href="#">
+                <span class="itemMain">
+                  <span class="itemTitleRow">
+                    <span class="itemTitle">중도금 대출 서류 준비</span>
+                  </span>
+                  <span class="itemMeta">
+                    <span class="chipDot" data-category="loan" aria-hidden="true"></span>
+                    대출 · 2027.1.15 (금)
+                  </span>
+                </span>
+                <span class="itemDday">
+                  <span>D-46</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <section class="homeSection">
+          <h2 class="homeSectionTitle">이번 달 (11월)</h2>
+          <dl class="summary">
+            <div class="summaryItem">
+              <dt class="summaryLabel">일정</dt>
+              <dd class="summaryValue">2건</dd>
+            </div>
+            <div class="summaryItem">
+              <dt class="summaryLabel">할일 완료</dt>
+              <dd class="summaryValue">2 / 5</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="noticeCard" data-tone="warning">
+          <h2 class="noticeTitle">아직 백업한 적이 없어요</h2>
+          <p class="noticeText">데이터는 이 휴대폰에만 있어요. 파일로 보관해 두세요.</p>
+          <button class="button buttonPrimary" type="button">지금 백업</button>
+        </section>
+      </main>
+    </div>
+
+    <button class="fab" type="button" aria-label="일정 등록">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+
+    <nav class="bottomNav" aria-label="주 메뉴">
+      <a class="bottomNavItem" href="#" aria-current="page">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>
+        홈
+      </a>
+      <a class="bottomNavItem" href="#">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a1 1 0 011 1v13a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1zM4 10h16M8 3v4M16 3v4"/></svg>
+        캘린더
+      </a>
+      <a class="bottomNavItem" href="#">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>
+        일정
+      </a>
+      <a class="bottomNavItem" href="#">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4"/></svg>
+        설정
+      </a>
+    </nav>
+  </div>
+</body>
+</html>

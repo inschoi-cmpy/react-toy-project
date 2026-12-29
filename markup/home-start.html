@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>홈 - 첫 실행</title>
+  <link rel="stylesheet" href="../app/styles/tokens.css">
+  <link rel="stylesheet" href="../app/styles/base.css">
+  <link rel="stylesheet" href="../app/components/Button/Button.module.css">
+  <link rel="stylesheet" href="../app/components/ItemForm/ItemForm.module.css">
+  <link rel="stylesheet" href="../app/components/ItemList/ItemList.module.css">
+  <link rel="stylesheet" href="../app/components/Home/Home.module.css">
+  <link rel="stylesheet" href="../app/components/Button/Fab.module.css">
+  <link rel="stylesheet" href="../app/components/BottomNav/BottomNav.module.css">
+</head>
+<body>
+  <div class="appShell">
+    <div class="homeScreen">
+      <header class="homeHeader">
+        <h1 class="homeTitle">우리 집 입주</h1>
+      </header>
+
+      <main class="homeBody">
+        <section class="noticeCard">
+          <h2 class="noticeTitle">입주 예정일을 알려 주세요</h2>
+          <p class="noticeText">확정 전이면 예상 날짜를 넣고 나중에 바꿀 수 있어요.</p>
+          <button class="button buttonPrimary" type="button">기준일 입력</button>
+        </section>
+
+        <section class="noticeCard">
+          <h2 class="noticeTitle">백업 파일이 있나요?</h2>
+          <p class="noticeText">저장해 둔 파일로 이전 데이터를 불러올 수 있어요.</p>
+          <button class="button buttonOutline" type="button">백업 파일 복원</button>
+        </section>
+
+        <p class="homeHint">홈 화면에 앱을 추가한 뒤에 입력해 주세요. 브라우저에서 입력한 데이터는 홈 화면 앱에서 보이지 않을 수 있어요.</p>
+      </main>
+    </div>
+
+    <nav class="bottomNav" aria-label="주 메뉴">
+      <a class="bottomNavItem" href="#" aria-current="page">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>
+        홈
+      </a>
+      <a class="bottomNavItem" href="#">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a1 1 0 011 1v13a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1zM4 10h16M8 3v4M16 3v4"/></svg>
+        캘린더
+      </a>
+      <a class="bottomNavItem" href="#">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>
+        일정
+      </a>
+      <a class="bottomNavItem" href="#">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4"/></svg>
+        설정
+      </a>
+    </nav>
+  </div>
+</body>
+</html>

@@ -1,0 +1,237 @@
+/* 화면: S-01 홈 */
+.homeScreen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  /* 하단 탭과 + 버튼에 마지막 내용이 가려지지 않게 한다 */
+  padding-bottom: calc(var(--height-bottom-nav) + 88px + env(safe-area-inset-bottom));
+  background: var(--color-surface-muted);
+}
+
+.homeHeader {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding: env(safe-area-inset-top) 20px 0;
+  border-bottom: 1px solid var(--color-divider);
+  background: var(--color-surface);
+}
+
+.homeTitle {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.homeBody {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 16px;
+}
+
+.homeSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.homeSectionTitle {
+  padding: 0 4px;
+  color: var(--color-text-body);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.homeSectionTitle[data-tone='overdue'] {
+  color: var(--color-danger);
+}
+
+/* 입주일 D-day */
+.ddayCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.ddayDate {
+  font-size: 14px;
+}
+
+.ddayValue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+}
+
+.ddayNumber {
+  font-size: 40px;
+  line-height: 1.2;
+}
+
+.ddayMonths {
+  font-weight: 700;
+}
+
+/* 입주일 변경 버튼 (시안에는 없음) */
+.ddayDateRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ddayEdit {
+  position: relative;
+  z-index: 1; /* 카드 전체 버튼(.ddayOpen)보다 위 */
+  min-width: var(--size-touch);
+  height: var(--size-touch);
+  /* 터치 영역은 44px로 두고 카드 높이는 시안과 같게 유지한다 */
+  margin: -12px -12px -12px 0;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.ddayEdit:focus-visible {
+  outline: 2px solid var(--color-surface);
+  outline-offset: -4px;
+}
+
+/* 입주일 입력 창 */
+.moveInForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 다가오는 일정이 없을 때 */
+.upcomingEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 16px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.upcomingEmptyText {
+  color: var(--color-text-sub);
+  font-size: 14px;
+}
+
+/* 이번 달 요약 */
+.summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.summaryItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.summaryLabel {
+  color: var(--color-text-sub);
+  font-size: 13px;
+}
+
+.summaryValue {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* 안내 카드: 기준일 입력, 백업 복원, 백업 안내 */
+.noticeCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  /* 이 영역의 외곽선 버튼은 테두리를 진하게 */
+  --color-border: var(--color-border-input);
+}
+
+.noticeCard[data-tone='warning'] {
+  border: 1px solid var(--color-star);
+  background: #fffbeb;
+}
+
+.noticeTitle {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.noticeCard[data-tone='warning'] .noticeTitle {
+  font-size: 16px;
+}
+
+.noticeText {
+  color: var(--color-text-sub);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.noticeCard[data-tone='warning'] .noticeText {
+  color: var(--color-text-body);
+}
+
+.homeHint {
+  padding: 0 4px;
+  color: var(--color-text-sub);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* 선택자를 한 단계 높여 CSS 로드 순서와 상관없이 Button의 높이를 덮어쓴다 */
+.noticeCard > button,
+.upcomingEmpty > button {
+  min-height: var(--size-control);
+}
+
+/* D-day 카드를 누르면 "오늘 챙길 일" 화면을 다시 본다 */
+.ddayOpen {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.ddayOpen:active {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.ddayOpen:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.ddayMore {
+  color: var(--color-on-primary-sub);
+  font-size: 13px;
+}
