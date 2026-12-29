@@ -1,0 +1,155 @@
+/* 화면: 설정 */
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.groupTitle {
+  padding: 0 4px;
+  color: var(--color-text-body);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.card {
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 16px;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.row + .row {
+  border-top: 1px solid var(--color-divider);
+}
+
+.row:active {
+  background: var(--color-surface-muted);
+}
+
+.row svg {
+  flex: none;
+}
+
+.rowDanger {
+  color: var(--color-danger);
+}
+
+.rowText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.rowTitle {
+  font-weight: 700;
+}
+
+.rowSub {
+  color: var(--color-text-sub);
+  font-size: 13px;
+}
+
+.backup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+
+.backupDate {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  color: var(--color-text-sub);
+  font-size: 14px;
+}
+
+.backupDate strong {
+  color: var(--color-text);
+  font-size: 16px;
+}
+
+.backupDate strong[data-state='today'] {
+  color: var(--color-success);
+}
+
+.backupDate strong[data-state='old'] {
+  color: var(--color-danger);
+}
+
+.description {
+  color: var(--color-text-sub);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.backupActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.row:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+/* 내용이 없어도 자리에 두어야 화면 낭독기가 새 안내를 읽는다 */
+.toast {
+  position: fixed;
+  right: 16px;
+  bottom: calc(var(--height-bottom-nav) + 16px + env(safe-area-inset-bottom));
+  left: 16px;
+  z-index: 10;
+}
+
+.toast p {
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: var(--color-surface);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* 홈 화면에 추가 안내 */
+.steps {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.steps dt {
+  font-weight: 700;
+}
+
+.steps dd {
+  margin: 0;
+  color: var(--color-text-sub);
+}
+
+.steps dd + dt {
+  margin-top: 8px;
+}
+
+.notice {
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-muted);
+  color: var(--color-text-body);
+  font-size: 13px;
+  line-height: 1.6;
+}

@@ -1,0 +1,254 @@
+/* 화면: 첫 사용 (입주일 입력). 전체 화면 틀은 TodayIntro.module.css의 .intro를 함께 쓴다 */
+.stepNo,
+.doneDate {
+  color: var(--color-on-primary-sub);
+  font-weight: 500;
+}
+
+.stepNo {
+  animation: onboardingRise 560ms cubic-bezier(0.2, 0.8, 0.2, 1) 100ms both;
+}
+
+.question {
+  margin-top: 8px;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  outline: none;
+  animation: onboardingStep 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* 고른 연도와 월. 누르면 다시 고를 수 있다 */
+.parts {
+  display: flex;
+  gap: 16px;
+  margin: 24px 0 28px;
+}
+
+.part {
+  display: flex;
+  align-items: center;
+  min-height: var(--size-control);
+  padding: 0;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--color-surface);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 40px;
+  font-variant-numeric: tabular-nums;
+}
+
+button.part:enabled {
+  cursor: pointer;
+}
+
+.part[data-current='false']:not(:enabled) {
+  color: var(--color-on-primary-disabled);
+}
+
+.part[data-current='true'] {
+  border-bottom-color: currentColor;
+}
+
+/* 화면이 낮으면 이 영역만 스크롤된다 */
+.options {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  animation: onboardingStep 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.years,
+.months,
+.days {
+  display: grid;
+}
+
+.years {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.months {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.days {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.option {
+  min-height: var(--size-touch);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.years .option {
+  min-height: 64px;
+  font-size: 20px;
+}
+
+.months .option {
+  min-height: 56px;
+  font-size: 18px;
+}
+
+.option:active {
+  background: var(--color-on-primary-sub);
+}
+
+/* 이미 지난 날짜 */
+.months .option:disabled,
+.days .option:disabled {
+  background: transparent;
+  color: var(--color-on-primary-disabled);
+  cursor: default;
+}
+
+/* 스크롤 영역에 잘리지 않도록 테두리를 안쪽에 그린다 */
+.option:focus-visible {
+  outline: 3px solid var(--color-primary-strong);
+  outline-offset: -5px;
+}
+
+.weekday {
+  height: 24px;
+  color: var(--color-on-primary-sub);
+  font-size: 13px;
+  text-align: center;
+}
+
+.skip {
+  flex: none;
+  min-height: var(--size-control);
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-surface);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.part:focus-visible,
+.skip:focus-visible {
+  outline: 2px solid var(--color-surface);
+  outline-offset: 3px;
+}
+
+/* 입력 완료 */
+.house {
+  flex: none;
+}
+
+.houseLine {
+  stroke-dasharray: 1;
+  animation: onboardingDraw 700ms ease-out both;
+}
+
+.houseLine:nth-of-type(2) { animation-delay: 300ms; }
+.houseLine:nth-of-type(3) { animation-delay: 600ms; }
+
+.houseLight {
+  fill: #fde68a;
+  animation: onboardingLight 500ms ease-out 1200ms both;
+}
+
+.doneDate {
+  margin-top: 32px;
+  animation: onboardingRise 560ms cubic-bezier(0.2, 0.8, 0.2, 1) 100ms both;
+}
+
+.doneTitle {
+  margin-top: 8px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 38px;
+  outline: none;
+  animation: onboardingRise 560ms cubic-bezier(0.2, 0.8, 0.2, 1) 200ms both;
+}
+
+.doneDday {
+  margin-top: 4px;
+  font-size: 80px;
+  font-weight: 700;
+  line-height: 96px;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  animation: onboardingRise 560ms cubic-bezier(0.2, 0.8, 0.2, 1) 300ms both;
+}
+
+.doneMonths {
+  font-size: 20px;
+  font-weight: 700;
+  animation: onboardingRise 560ms cubic-bezier(0.2, 0.8, 0.2, 1) 1100ms both;
+}
+
+.space {
+  flex: 1;
+}
+
+@keyframes onboardingRise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes onboardingStep {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+}
+
+@keyframes onboardingDraw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes onboardingLight {
+  from { opacity: 0; }
+}
+
+/* 높이가 낮은 휴대폰 */
+@media (max-height: 740px) {
+  .question {
+    font-size: 30px;
+  }
+
+  .parts {
+    margin: 12px 0 16px;
+  }
+}
+
+/* 휴대폰에서 "동작 줄이기"를 켠 경우 */
+@media (prefers-reduced-motion: reduce) {
+  .stepNo,
+  .question,
+  .options,
+  .houseLine:nth-of-type(n),
+  .houseLight,
+  .doneDate,
+  .doneTitle,
+  .doneDday,
+  .doneMonths {
+    animation: none;
+  }
+}

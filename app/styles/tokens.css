@@ -1,7 +1,9 @@
 /* 전역: 색, 크기 */
 :root {
-  --color-primary: #1d4ed8;
-  --color-primary-strong: #1e3a8a;
+  --color-primary: #18181b; /* 차콜 */
+  --color-primary-strong: #3f3f46; /* 누르는 동안: 검정이라 더 밝게 */
+  --color-on-primary-sub: #d4d4d8; /* 메인 색 위의 보조 글자 */
+  --color-on-primary-disabled: #71717a;
   --color-danger: #b91c1c;
   --color-danger-strong: #7f1d1d;
   --color-text: #111827;
@@ -9,7 +11,7 @@
   --color-text-sub: #4b5563;
   --color-surface: #ffffff;
   --color-surface-muted: #f3f4f6;
-  --color-selected: #eff6ff;
+  --color-selected: #f4f4f5;
   --color-border: #d1d5db;
   --color-border-input: #6b7280;
   --color-divider: #e5e7eb;

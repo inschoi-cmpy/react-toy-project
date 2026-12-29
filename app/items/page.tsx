@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useMemo, useRef } from 'react';
+import { useState, useMemo, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 
 import styles from '../components/ItemList/ItemList.module.css';
@@ -12,12 +12,14 @@ import Button from '../components/Button/Button';
 import FilterModal, { Filter, DEFAULT_FILTER } from '../components/BottomModal/FilterModal';
 import BottomNav from '../components/BottomNav/BottomNav';
 
-import { loadJsonFromLocalStorage, saveJsonToLocalStorage } from '../util/LocalStorageUtil';
+import { saveJsonToLocalStorage } from '../util/LocalStorageUtil';
+import { useItemList, useToday } from '../util/useLocalStorage';
 import { entriesOf } from '../util/RecordUtil';
-import { getTodayString } from '../util/DateUtil';
+import { getTargetDate, isOngoing } from '../util/ItemUtil';
 
 import { TODO_LIST_STORAGE_KEY } from '../constants/storagekey';
 import { SECTION, SectionKey } from '../constants/section';
+
 import type { Item } from '../types/item';
 
 // interface Item {
@@ -35,20 +37,16 @@ import type { Item } from '../types/item';
 //   completed: boolean;
 // };
 
-function getTargetDate(item:Item): string {
-  const date = item.type === 'task' ? item.dueDate : (item.endDate || item.startDate);
-  return !date ? '' : date;
-}
-
 //목록 섹션 키
 function getSectionKey(item:Item, today:string): SectionKey {
   const isTask = item.type === 'task';
-  const date = getTargetDate(item);
+  const date = getTargetDate(item, today);
   const isCompleted = isTask ? item.completed : (!date || date < today);
   
   if(isCompleted) return 'done'; //완료/지난 항목
   if(!date) return 'later' //이후
   if(isTask && date < today) return 'overDue'; //지난 할일
+  if(isOngoing(item, today)) return 'thisMonth'; //진행 중인 일정은 이번 달
   if(date.slice(0,7) === today.slice(0,7)) return 'thisMonth'; //이번 달
 
   return 'later'; //이후
@@ -79,21 +77,9 @@ export default function ScheduleItems() {
   const modalRef = useRef<HTMLDialogElement>(null); //modal
   const [filterType, setFilterType] = useState<'all' | 'event' | 'task'>('all');
   const [filter, setFilter] = useState<Filter>(DEFAULT_FILTER);
-  const [itemList, setItemList] = useState<Item[]>([]);
-  const [today, setToday] = useState('');
+  const itemList = useItemList();
+  const today = useToday();
   const [isDoneOpen, setIsDoneOpen] = useState(false);
-
-  useEffect(() => {
-    setToday(getTodayString());
-
-    const loadItems = loadJsonFromLocalStorage<Item[]>(TODO_LIST_STORAGE_KEY, []);
-
-    console.log(loadItems);
-
-    if(loadItems){
-      setItemList(loadItems);
-    } 
-  },[]);
 
   //type필터/정렬
   const filterTypeList = useMemo(
@@ -101,8 +87,8 @@ export default function ScheduleItems() {
     .filter((item) => filterType === 'all' || item.type === filterType)
     .filter((item) => filter.category === 'all' || item.category === filter.category)
     .sort((a_item,b_item) => {
-      const a_date = getTargetDate(a_item);
-      const b_date = getTargetDate(b_item);
+      const a_date = getTargetDate(a_item, today);
+      const b_date = getTargetDate(b_item, today);
       
       if(!a_date && !b_date) return 0;
       if(!a_date) return -1;
@@ -110,7 +96,7 @@ export default function ScheduleItems() {
 
       return a_date.localeCompare(b_date);
     }),
-  [itemList, filterType, filter]);
+  [itemList, filterType, filter, today]);
 
   //{section:[], ...}
   const groupSections = useMemo(() => groupBySection(filterTypeList, today), [filterTypeList, today]);
@@ -124,8 +110,9 @@ export default function ScheduleItems() {
 
   const handleCheckedComplete = (id:string) => {
     const changeList = itemList.map((item) => item.id === id ? {...item, completed : !item.completed} : item);
-    saveJsonToLocalStorage(TODO_LIST_STORAGE_KEY, changeList);
-    setItemList(changeList);
+    if(!saveJsonToLocalStorage(TODO_LIST_STORAGE_KEY, changeList)){
+      alert('저장하지 못했어요. 다시 시도해 주세요.');
+    }
   };
 
   return (
@@ -181,7 +168,7 @@ export default function ScheduleItems() {
             <h2 className={styles.listSectionTitle} data-tone={key === 'overDue' ? 'overdue' : undefined}>{val} {items.length}</h2>
             }
             { ((key === 'done' && filter.isDone && isDoneOpen) || key !== 'done') && 
-              <ScheduleItemList items={items} section={key} today={today} onCheckedComplete={handleCheckedComplete}></ScheduleItemList>
+              <ScheduleItemList items={items} today={today} onCheckedComplete={handleCheckedComplete}></ScheduleItemList>
             }
           </section>
           )}
