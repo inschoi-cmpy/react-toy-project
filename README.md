@@ -3,6 +3,8 @@
 챙겨야 할 일정과 할일을 기록하는 **모바일 중심 웹 앱**입니다.
 Next.js App Router와 React 학습을 목적으로 만든 토이 프로젝트이며, 별도 서버 없이 **브라우저 localStorage**에 데이터를 저장합니다.
 
+Vercel URL : https://react-toy-project-todo.vercel.app/calendar
+
 ## 기술 스택
 
 | 구분 | 사용 기술 |
