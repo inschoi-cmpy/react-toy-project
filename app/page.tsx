@@ -10,6 +10,7 @@ import SplashIntro from './components/Intro/SplashIntro';
 import TodayIntro from './components/Intro/TodayIntro';
 import MoveInOnboarding from './components/Intro/MoveInOnboarding';
 import MoveInDateModal from './components/Home/MoveInDateModal';
+import FundsLine from './components/Home/FundsLine';
 import Button from './components/Button/Button';
 import FabButton from './components/Button/FabButton';
 import BottomNav from './components/BottomNav/BottomNav';
@@ -141,6 +142,7 @@ export default function Home() {
           <span className={styles.ddayMore} aria-hidden="true">오늘 일정 보기 ›</span>
           {/* 카드 전체를 덮는 버튼. "변경" 버튼은 이보다 위에 있다 */}
           <button className={styles.ddayOpen} type="button" aria-label="오늘 일정 보기" aria-haspopup="dialog" onClick={() => setIsReplayOpen(true)}></button>
+          <FundsLine moveInDate={moveInDate}/>
         </section>
         }
 
