@@ -1,0 +1,48 @@
+/* 화면: 앱 안의 브라우저로 들어온 경우의 안내 */
+.guide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  min-height: 100dvh;
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.description {
+  color: var(--color-text-body);
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.address {
+  color: var(--color-text-sub);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.skip {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skipButton {
+  border: 0;
+  background: transparent;
+  color: var(--color-text-sub);
+  text-decoration: underline;
+  cursor: pointer;
+}

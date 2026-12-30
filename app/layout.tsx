@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import "./styles/base.css";
 import "./styles/tokens.css";
 
+import InAppGate from "./components/InAppGate/InAppGate";
+
 export const metadata: Metadata = {
   title: "우리 집 입주",
   description: "입주까지의 일정과 할일 관리",
@@ -20,7 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="ko">
       <body>
           <div className="appShell">
-            {children}
+            <InAppGate>{children}</InAppGate>
           </div>
       </body>
     </html>
