@@ -1,4 +1,4 @@
-import dayjs, { ManipulateType, Dayjs, OpUnitType } from 'dayjs';
+import dayjs, { ManipulateType, OpUnitType } from 'dayjs';
 import 'dayjs/locale/ko';
 
 dayjs.locale('ko');

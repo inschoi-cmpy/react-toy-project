@@ -265,7 +265,7 @@ export default function LoanPage() {
   //일정에서 완료를 바꿨을 수 있으므로, 수정 창에는 화면에 보이는 납부 상태를 넘긴다
   const editingCost = costData.items.find((cost) => cost.id === costSheet);
   const costRows = getCostRows(costData, plan, itemList, moveInDate);
-  const purchase = getPurchase(plan, costData, costRows, moveInDate);
+  const purchase = getPurchase(plan, costRows, moveInDate);
   const costNotice = !plan ? '대출 탭에서 중도금을 설정하면 계약금, 잔금, 세금도 함께 보여줘요.'
     : !costRows.some((row) => row.id === 'balance') && getCashNeed(plan, moveInDate).need === null
       ? '입주일과 잔금 조건을 입력하면 잔금일 자기자금도 더해요.'

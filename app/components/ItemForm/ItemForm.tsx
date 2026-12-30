@@ -16,7 +16,7 @@ import { useItemList } from '../../util/useLocalStorage';
 import { entriesOf } from '../../util/RecordUtil';
 
 import { TODO_LIST_STORAGE_KEY } from '../../constants/storagekey';
-import { CATEGORY, CategoryKey } from '../../constants/category';
+import { CATEGORY } from '../../constants/category';
 
 import type { Item, ItemForm } from '../../types/item';
 
@@ -95,7 +95,6 @@ export default function ItemFormPage({ mode }:ItemFormProps) {
     }
 
     const items = loadJsonFromLocalStorage<Item[]>(TODO_LIST_STORAGE_KEY, []);
-    console.log(items);
     let isSaved = false;
 
     if(isEdit){ //edit

@@ -14,7 +14,7 @@ export default function FundsLine({moveInDate}:{moveInDate:string}) {
   const plan = useLocalStorage<LoanPlan | null>(LOAN_STORAGE_KEY, null);
   const costData = toWonCostData(useLocalStorage(COST_STORAGE_KEY, DEFAULT_COST_DATA));
 
-  const { total } = getPurchase(plan, costData, getCostRows(costData, plan, itemList, moveInDate), moveInDate);
+  const { total } = getPurchase(plan, getCostRows(costData, plan, itemList, moveInDate), moveInDate);
   if (total <= 0) return null; //자금 정보를 입력하기 전에는 보여주지 않는다
 
   return (

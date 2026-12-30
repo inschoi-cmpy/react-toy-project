@@ -45,3 +45,15 @@ export function isItemInMonth(item:Item, month:string): boolean {
 
   return start.slice(0,7) <= month && end.slice(0,7) >= month;
 }
+
+/**
+ * 해당 날짜에 걸쳐 있는 항목인지 확인
+ */
+export function isItemOnDate(item:Item, date:string): boolean{
+  const startDate = item.type === 'task' ? item.dueDate : item.startDate;
+  const endDate = item.type === 'task' ? item.dueDate : (item.endDate || item.startDate);
+  
+  if(!startDate || !endDate) return false;
+  
+  return date >= startDate && date <= endDate;
+}

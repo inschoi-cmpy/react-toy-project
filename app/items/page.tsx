@@ -64,7 +64,6 @@ function groupBySection(items:Item[], today:string): Record<SectionKey, Item[]> 
     const key = getSectionKey(item, today);
     emptySections[key].push(item);
   }
-  console.log(emptySections);
 
   return emptySections;
 }

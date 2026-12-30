@@ -148,7 +148,7 @@ export interface Purchase {
  * 아파트를 사는 데 드는 전체 비용: 분양가 + 중도금 이자 + 세금·대출 비용 + 직접 입력한 비용
  * 입주 후에 내는 잔금대출 이자는 넣지 않는다
  */
-export function getPurchase(plan:LoanPlan | null, data:CostData, rows:CostRow[], moveInDate:string): Purchase {
+export function getPurchase(plan:LoanPlan | null, rows:CostRow[], moveInDate:string): Purchase {
   const sum = (list:{amount:number}[]) => list.reduce((total, item) => total + item.amount, 0);
   const isInterestMissing = !!plan && plan.interestType !== 'free' && !moveInDate;
   const parts: Purchase['parts'] = [];

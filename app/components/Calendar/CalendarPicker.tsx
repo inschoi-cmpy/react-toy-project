@@ -21,11 +21,6 @@ export default function CalendarPicker({ref, today, baseDate, onApply, onClose}:
   const yearList = Array.from({ length : MAX_YEAR }, (_, i) => thisYear + i);
   const monthList = Array.from({ length : 12 }, (_, i) => i+1);
 
-  console.log(thisYear);
-  console.log(baseYear);
-  console.log(baseMonth);
-  console.log(yearList);
-  console.log(monthList);
 
   const [selectedYear, setSelectedYear] = useState(baseYear);
   const [selectedMonth, setSelectedMonth] = useState(baseMonth);
