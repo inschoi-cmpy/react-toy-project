@@ -99,6 +99,13 @@ export default function LoanPage() {
     return saved;
   };
 
+  //일정 저장: 실패하면 안내하고 false
+  const saveItems = (items:Item[]): boolean => {
+    const saved = saveJsonToLocalStorage(TODO_LIST_STORAGE_KEY, items);
+    if (!saved) setToast('일정에는 반영하지 못했어요');
+    return saved;
+  };
+
   const handleCostSave = (cost:Cost, scheduled:boolean) => {
     const exists = costData.items.some((old) => old.id === cost.id);
     const items = exists ? costData.items.map((old) => old.id === cost.id ? cost : old) : [...costData.items, cost];
@@ -106,7 +113,7 @@ export default function LoanPage() {
     setCostSheet(null);
     if (!saveCostData({ ...costData, items })) return;
 
-    saveJsonToLocalStorage(TODO_LIST_STORAGE_KEY, syncCostItem(itemList, cost, scheduled));
+    if (!saveItems(syncCostItem(itemList, cost, scheduled))) return;
     setToast(scheduled && cost.date ? '저장하고 일정에도 추가했어요' : '저장했어요');
   };
 
@@ -115,7 +122,7 @@ export default function LoanPage() {
     if (!saveCostData({ ...costData, items: costData.items.filter((cost) => cost.id !== id) })) return;
 
     const linked = getCostItem(itemList, id);
-    if (linked) saveJsonToLocalStorage(TODO_LIST_STORAGE_KEY, itemList.filter((item) => item !== linked));
+    if (linked && !saveItems(itemList.filter((item) => item !== linked))) return;
     setToast('삭제했어요');
   };
 
@@ -125,7 +132,7 @@ export default function LoanPage() {
     if (!saveCostData({ ...costData, items: costData.items.map((cost) => cost.id === row.id ? { ...cost, paid: !row.paid } : cost) })) return;
     //일정에 추가한 비용은 일정의 완료 여부도 함께 바꾼다
     const linked = getCostItem(itemList, row.id);
-    if (linked) saveJsonToLocalStorage(TODO_LIST_STORAGE_KEY, itemList.map((item) => item === linked ? { ...item, completed: !row.paid } : item));
+    if (linked) saveItems(itemList.map((item) => item === linked ? { ...item, completed: !row.paid } : item));
   };
 
   const savePlan = (next:LoanPlan): boolean => {
@@ -139,7 +146,7 @@ export default function LoanPage() {
 
     if (!savePlan(next)) return;
     //일정에 추가해 둔 회차가 있으면 새 회차에 맞춘다
-    if (itemList.some(isLinkedItem)) saveJsonToLocalStorage(TODO_LIST_STORAGE_KEY, syncAllRounds(itemList, rounds));
+    if (itemList.some(isLinkedItem)) saveItems(syncAllRounds(itemList, rounds));
     setIsResetting(false);
   };
 
@@ -165,8 +172,7 @@ export default function LoanPage() {
     setEditIndex(null);
     if (!plan || !savePlan({ ...plan, rounds: plan.rounds.map((old, i) => i === index ? round : old) })) return;
 
-    saveJsonToLocalStorage(TODO_LIST_STORAGE_KEY, syncRound(itemList, round, index));
-    setToast('저장했어요');
+    if (saveItems(syncRound(itemList, round, index))) setToast('저장했어요');
   };
 
   const handleLinkedSchedule = (items:Item[], message:string) => {
