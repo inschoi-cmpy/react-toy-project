@@ -136,9 +136,12 @@ export default function ItemFormPage({ mode }:ItemFormProps) {
     router.push('/items'); //home 이동
   };
 
-  //화면을 나가면 저장하지 않은 입력값을 비운다
+  //화면을 나가면 저장하지 않은 입력값과 오류 표시를 비운다
   useLayoutEffect(() => {
-    return () => setChanges({});
+    return () => {
+      setChanges({});
+      setInputError({});
+    };
   }, []);
 
   function checkValidation(): boolean{
