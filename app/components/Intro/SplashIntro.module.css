@@ -1,0 +1,96 @@
+/* 화면: 앱 소개. 전체 화면 틀은 TodayIntro.module.css의 .intro를 함께 쓴다 */
+.splash {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 32px;
+  border: 0;
+  background: transparent;
+  color: var(--color-surface);
+  cursor: pointer;
+  touch-action: manipulation;
+  /* 다음 화면이 나오기 전에 내용만 사라진다. 시간은 SplashIntro.tsx의 SPLASH_MS와 맞춘다 */
+  animation: splashLeave 300ms linear 1700ms forwards;
+}
+
+.splash:focus-visible {
+  outline: none;
+}
+
+.icon {
+  animation: splashPop 600ms cubic-bezier(0.2, 0.8, 0.2, 1) 100ms both;
+}
+
+.window {
+  fill: var(--color-amount-mid);
+  animation: splashLight 400ms cubic-bezier(0.2, 0.8, 0.2, 1) 620ms both;
+}
+
+.name {
+  margin-top: 24px;
+  font-size: 32px;
+  font-weight: 700;
+  animation: splashRise 500ms cubic-bezier(0.2, 0.8, 0.2, 1) 500ms both;
+}
+
+.copy {
+  margin-top: 8px;
+  color: var(--color-on-primary-sub);
+  animation: splashRise 500ms cubic-bezier(0.2, 0.8, 0.2, 1) 700ms both;
+}
+
+.hint {
+  position: absolute;
+  bottom: calc(40px + env(safe-area-inset-bottom));
+  color: var(--color-on-primary-sub);
+  font-size: 13px;
+}
+
+@keyframes splashPop {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes splashLight {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes splashRise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes splashLeave {
+  to {
+    opacity: 0;
+  }
+}
+
+/* 휴대폰에서 "동작 줄이기"를 켠 경우 */
+@media (prefers-reduced-motion: reduce) {
+  .splash,
+  .splash * {
+    animation: none;
+  }
+}

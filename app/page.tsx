@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import styles from './components/Home/Home.module.css';
 
 import ScheduleItemList from './components/ItemList/ItemList';
+import SplashIntro from './components/Intro/SplashIntro';
 import TodayIntro from './components/Intro/TodayIntro';
 import MoveInOnboarding from './components/Intro/MoveInOnboarding';
 import MoveInDateModal from './components/Home/MoveInDateModal';
@@ -36,6 +37,7 @@ export default function Home() {
   const [isOnboardingDone, setIsOnboardingDone] = useState(false); //입주일을 골라 완료 화면을 보는 중
   const [isReplayOpen, setIsReplayOpen] = useState(false); //D-day 카드를 눌러 다시 보는 중
   const [closedDate, setClosedDate] = useState(''); //전체 화면을 닫은 날짜 (봤다는 기록을 저장하지 못해도 닫히게 한다)
+  const [splashDate, setSplashDate] = useState(''); //앱 소개를 보여준 날짜
 
   //지난 할일, 다가오는 일정 (완료한 할일과 지난 일정은 제외)
   const { overdueItems, activeItems } = useMemo(() => {
@@ -62,7 +64,11 @@ export default function Home() {
   const isOnboardingOpen = canOpenIntro && !isOnboardingSeen && (isFirstRun || isOnboardingDone);
   //첫 진입 화면은 하루에 한 번, 저장된 데이터가 있을 때만
   const isIntroOpen = canOpenIntro && !isOnboardingOpen && !isFirstRun && introSeenDate !== today;
+  //앱 소개는 첫 사용 화면이나 첫 진입 화면이 나오기 전에 먼저 보여준다
+  const isSplashOpen = (isOnboardingOpen || isIntroOpen) && splashDate !== today;
   const showMonths = (getDiffDaysFromToday(moveInDate, today) ?? 0) >= MONTHS_LABEL_DAYS;
+
+  const handleSplashFinish = useCallback(() => setSplashDate(getTodayString()), []);
 
   const handleIntroFinish = useCallback(() => {
     const closed = getTodayString();
@@ -183,14 +189,17 @@ export default function Home() {
     <FabButton href="/items/new"/>
     }
     <BottomNav />
-    { isOnboardingOpen &&
+    { isSplashOpen &&
+    <SplashIntro onFinish={handleSplashFinish}/>
+    }
+    { isOnboardingOpen && !isSplashOpen &&
     <MoveInOnboarding
       today={today}
       cardRef={ddayCardRef}
       onSave={handleOnboardingSave}
       onFinish={handleOnboardingFinish}/>
     }
-    { (isIntroOpen || isReplayOpen) &&
+    { (isIntroOpen || isReplayOpen) && !isSplashOpen &&
     <TodayIntro
       today={today}
       moveInDate={moveInDate}
