@@ -1,0 +1,31 @@
+/* 공통: 선택 탭. 선택 상태는 aria-pressed로 표시한다 */
+.segmented {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-md);
+  background: var(--color-divider);
+}
+
+.segmented button {
+  flex: 1;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-sub);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.segmented button[aria-pressed='true'] {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.segmented button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}

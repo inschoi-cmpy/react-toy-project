@@ -16,7 +16,7 @@ import { useItemList } from '../../util/useLocalStorage';
 import { entriesOf } from '../../util/RecordUtil';
 
 import { TODO_LIST_STORAGE_KEY } from '../../constants/storagekey';
-import { CATEGORY, CategoryKey } from '../../constants/category';
+import { CATEGORY } from '../../constants/category';
 
 import type { Item, ItemForm } from '../../types/item';
 
@@ -95,7 +95,6 @@ export default function ItemFormPage({ mode }:ItemFormProps) {
     }
 
     const items = loadJsonFromLocalStorage<Item[]>(TODO_LIST_STORAGE_KEY, []);
-    console.log(items);
     let isSaved = false;
 
     if(isEdit){ //edit
@@ -136,9 +135,12 @@ export default function ItemFormPage({ mode }:ItemFormProps) {
     router.push('/items'); //home 이동
   };
 
-  //화면을 나가면 저장하지 않은 입력값을 비운다
+  //화면을 나가면 저장하지 않은 입력값과 오류 표시를 비운다
   useLayoutEffect(() => {
-    return () => setChanges({});
+    return () => {
+      setChanges({});
+      setInputError({});
+    };
   }, []);
 
   function checkValidation(): boolean{

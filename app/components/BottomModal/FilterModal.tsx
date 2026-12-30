@@ -54,7 +54,7 @@ export default function FilterModal({ref, value, onApply, onClose}:FilterModalPr
       </fieldset>
       <label className={styles.sheetToggle}>
         완료·지난 항목 포함
-        <input className={styles.sheetCheckbox} type="checkbox" name="includeDone" checked={filter.isDone} onChange={(e) => setFilter({...filter, isDone : !filter.isDone})}/>
+        <input className={styles.sheetCheckbox} type="checkbox" name="includeDone" checked={filter.isDone} onChange={() => setFilter({...filter, isDone : !filter.isDone})}/>
       </label>
       <div className={styles.sheetActions}>
         <ItemButton type='button' variant='outline' onClick={() => setFilter(DEFAULT_FILTER)}>초기화</ItemButton>

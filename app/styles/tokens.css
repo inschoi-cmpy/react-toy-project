@@ -19,6 +19,10 @@
   --color-surface-subtle: #f9fafb;
   --color-danger-border: #fca5a5;
   --color-success: #047857;
+  /* 대출 탭별 금액 색: 메인 색 배경 위에서만 쓴다 */
+  --color-amount-mid: #d9f99d; /* 중도금: 라임 */
+  --color-amount-rest: #5eead4; /* 잔금: 민트 */
+  --color-amount-cost: #fdba74; /* 입주 비용: 살구 */
   --height-bottom-nav: 64px;
 
   --color-category-contract: #1d4ed8;

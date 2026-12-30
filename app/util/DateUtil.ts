@@ -1,4 +1,4 @@
-import dayjs, { ManipulateType, Dayjs, OpUnitType } from 'dayjs';
+import dayjs, { ManipulateType, OpUnitType } from 'dayjs';
 import 'dayjs/locale/ko';
 
 dayjs.locale('ko');
@@ -81,6 +81,7 @@ if (!dateStr) return '';
 
   const isAfterCurrentYear = (parsed.year() > dayjs().year()) || (parsed.year() < dayjs().year());
   const formatPattern = isAfterCurrentYear ? 'YY.MM.DD (dd)' : 'MM.DD (dd)';
+
   return parsed.format(formatPattern);
 }
 

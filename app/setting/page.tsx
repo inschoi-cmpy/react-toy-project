@@ -21,6 +21,8 @@ import {
   MOVE_IN_DATE_STORAGE_KEY,
   LAST_BACKUP_DATE_STORAGE_KEY,
   PREV_DATA_STORAGE_KEY,
+  LOAN_STORAGE_KEY,
+  COST_STORAGE_KEY,
 } from '../constants/storagekey';
 
 const OLD_BACKUP_DAYS = 30; //마지막 백업이 이보다 오래되면 빨간색
@@ -129,6 +131,8 @@ export default function SettingPage() {
       saveJsonToLocalStorage(TODO_LIST_STORAGE_KEY, []),
       saveJsonToLocalStorage(MOVE_IN_DATE_STORAGE_KEY, ''),
       saveJsonToLocalStorage(PREV_DATA_STORAGE_KEY, null),
+      saveJsonToLocalStorage(LOAN_STORAGE_KEY, null),
+      saveJsonToLocalStorage(COST_STORAGE_KEY, null),
     ].every(Boolean);
 
     setToast(deleted ? '모든 데이터를 삭제했어요' : '삭제하지 못했어요');
@@ -188,7 +192,7 @@ export default function SettingPage() {
               <Icon d="M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3"/>
               <span className={styles.rowText}>
                 <span className={styles.rowTitle}>전체 삭제</span>
-                <span className={styles.rowSub}>입주일과 일정 {itemList.length}개를 모두 지워요</span>
+                <span className={styles.rowSub}>입주일, 일정 {itemList.length}개, 대출·비용 정보를 모두 지워요</span>
               </span>
               <Icon d="M9 6l6 6-6 6"/>
             </button>
@@ -215,7 +219,7 @@ export default function SettingPage() {
     </ConfirmModal>
 
     <ConfirmModal ref={deleteModalRef} title="전체 삭제"
-      description={`입주일과 일정 ${itemList.length}개를 모두 삭제해요. 백업 파일이 없으면 되살릴 수 없어요.`}>
+      description={`입주일, 일정 ${itemList.length}개, 대출·비용 정보를 모두 삭제해요. 백업 파일이 없으면 되살릴 수 없어요.`}>
       <Button size="small" variant="outline" onClick={() => deleteModalRef.current?.close()}>취소</Button>
       <Button size="small" variant="danger" onClick={handleDelete}>삭제</Button>
     </ConfirmModal>

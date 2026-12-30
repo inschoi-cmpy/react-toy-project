@@ -8,6 +8,9 @@
 }
 
 .homeHeader {
+  position: sticky;
+  top: 0;
+  z-index: 5;
   display: flex;
   align-items: center;
   min-height: 56px;
@@ -234,4 +237,30 @@
 .ddayMore {
   color: var(--color-on-primary-sub);
   font-size: 13px;
+}
+
+/* D-day 카드의 총 구매 비용 */
+.ddayFunds {
+  position: relative;
+  z-index: 1; /* 카드 전체 버튼(.ddayOpen)보다 위 */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--size-touch);
+  margin-bottom: -10px;
+  border-top: 1px solid var(--color-primary-strong);
+  color: var(--color-on-primary-sub);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.ddayFunds strong {
+  color: var(--color-amount-cost);
+  font-size: 18px;
+}
+
+.ddayFunds:focus-visible {
+  outline: 2px solid var(--color-surface);
+  outline-offset: 2px;
 }

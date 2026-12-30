@@ -10,6 +10,7 @@ import ScheduleItemList from "../components/ItemList/ItemList";
 import FabButton from '../components/Button/FabButton';
 import Button from '../components/Button/Button';
 import FilterModal, { Filter, DEFAULT_FILTER } from '../components/BottomModal/FilterModal';
+import tabStyles from '../components/Tabs/Tabs.module.css';
 import BottomNav from '../components/BottomNav/BottomNav';
 
 import { saveJsonToLocalStorage } from '../util/LocalStorageUtil';
@@ -63,7 +64,6 @@ function groupBySection(items:Item[], today:string): Record<SectionKey, Item[]> 
     const key = getSectionKey(item, today);
     emptySections[key].push(item);
   }
-  console.log(emptySections);
 
   return emptySections;
 }
@@ -118,6 +118,7 @@ export default function ScheduleItems() {
   return (
     <>
     <div className={styles.listScreen}>
+      <div className={styles.stickyTop}>
       <header className={styles.listHeader}>
         <h1 className={styles.listTitle}>일정</h1>
         <button className={styles.filterButton} type="button" data-active={!isFilterOff(filter)} aria-haspopup="dialog" onClick={() => modalRef.current?.showModal()}>
@@ -126,12 +127,13 @@ export default function ScheduleItems() {
         </button>
       </header>
 
-      <div className={styles.filterBar}>
-        <div className={styles.typeFilter} role="group" aria-label="유형 필터">
-          <button className={styles.typeFilterButton} type="button" aria-pressed={filterType === 'all'} onClick={() => setFilterType('all')}>전체</button>
-          <button className={styles.typeFilterButton} type="button" aria-pressed={filterType === 'event'} onClick={() => setFilterType('event')}>일정</button>
-          <button className={styles.typeFilterButton} type="button" aria-pressed={filterType === 'task'} onClick={() => setFilterType('task')}>할일</button>
+      <div className={styles.tabBar}>
+        <div className={tabStyles.segmented} role="group" aria-label="유형 필터">
+          <button type="button" aria-pressed={filterType === 'all'} onClick={() => setFilterType('all')}>전체</button>
+          <button type="button" aria-pressed={filterType === 'event'} onClick={() => setFilterType('event')}>일정</button>
+          <button type="button" aria-pressed={filterType === 'task'} onClick={() => setFilterType('task')}>할일</button>
         </div>
+      </div>
       </div>
 
       <main className={styles.listBody}>

@@ -1,0 +1,512 @@
+/* 화면: 대출 */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.cardTitle {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.help {
+  color: var(--color-text-sub);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: var(--color-on-primary-sub);
+  font-size: 14px;
+}
+
+.summary strong {
+  color: var(--color-amount-mid);
+  font-size: 36px;
+  line-height: 44px;
+}
+
+.summary a {
+  color: var(--color-surface);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.stats dt {
+  color: var(--color-text-sub);
+  font-size: 13px;
+}
+
+.stats dd {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.preview {
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.actions button {
+  flex: 1;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sectionTitle {
+  padding: 0 4px;
+  color: var(--color-text-body);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.rounds {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+}
+
+.round {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.roundText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  font-weight: 700;
+}
+
+.roundText small {
+  color: var(--color-text-sub);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.badge {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--color-surface-muted);
+  color: var(--color-text-sub);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.badge[data-next='true'] {
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.later {
+  align-items: center;
+  text-align: center;
+}
+
+.round:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* 회차 수정 창: 아래에서 올라오는 <dialog> */
+.sheet {
+  width: 100%;
+  max-width: 480px;
+  max-height: 90dvh;
+  margin: auto auto 0;
+  padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
+  border: 0;
+  border-radius: 16px 16px 0 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.sheet::backdrop {
+  background: rgba(17, 24, 39, 0.5);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.toast {
+  position: fixed;
+  right: 16px;
+  bottom: calc(var(--height-bottom-nav) + 16px + env(safe-area-inset-bottom));
+  left: 16px;
+  z-index: 10;
+}
+
+.toast p {
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: var(--color-surface);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* 잔금 탭 */
+.summary[data-tab='rest'] strong {
+  color: var(--color-amount-rest);
+}
+
+.flow {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.flow div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.flow dt {
+  color: var(--color-text-sub);
+}
+
+.flow dd {
+  flex: none;
+  margin: 0;
+  font-weight: 700;
+}
+
+.error {
+  color: var(--color-danger);
+  font-size: 13px;
+}
+
+.compare {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.compare > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--color-text-sub);
+  font-size: 13px;
+}
+
+.compare[aria-pressed='true'] {
+  border-color: var(--color-primary);
+  background: var(--color-selected);
+}
+
+.compare:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* 카드 안의 제목은 내용과 왼쪽을 맞춘다 */
+.sheet .sectionTitle,
+.card .sectionTitle {
+  padding: 0;
+}
+
+/* 세금·비용 탭 */
+.flow dt small {
+  display: block;
+  font-size: 12px;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-divider);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* 헤더의 "다시 설정": 밑줄 있는 글자 버튼 */
+.reset {
+  height: var(--size-touch);
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.reset:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* 비용 탭 */
+.summary[data-tab='cost'] strong {
+  color: var(--color-amount-cost);
+}
+
+.bar {
+  display: block;
+  height: 8px;
+  margin: 4px 0;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--color-primary-strong);
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--color-amount-cost);
+}
+
+.empty {
+  padding: 32px 16px;
+  color: var(--color-text-sub);
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.cost {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.costMain {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  min-height: var(--size-touch);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  text-align: left;
+}
+
+button.costMain {
+  cursor: pointer;
+}
+
+.costAmount {
+  flex: none;
+  font-size: 15px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--size-touch);
+  font-size: 14px;
+}
+
+.check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--color-primary);
+}
+
+.remove {
+  align-self: flex-start;
+  height: var(--size-touch);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-danger);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.costMain:focus-visible,
+.remove:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* 대출 안의 중도금·잔금·세금 선택 */
+.chips {
+  display: flex;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+.chips button {
+  height: var(--size-touch);
+  padding: 0 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 22px;
+  background: var(--color-surface);
+  color: var(--color-text-sub);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chips button[aria-pressed='true'] {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.chips button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* 비용 추가 버튼: 링크용 FAB 모양을 버튼에 쓴다 */
+.addButton {
+  border: 0;
+  cursor: pointer;
+}
+
+/* 비용 목록의 눌러서 여는 항목 */
+.costMain {
+  gap: 12px;
+}
+
+.costMain .costAmount {
+  margin-left: auto;
+}
+
+.chevron {
+  flex: none;
+  color: var(--color-text-sub);
+  font-size: 22px;
+}
+
+/* 세금·대출 비용 창 */
+.sheetHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.close {
+  width: var(--size-touch);
+  height: var(--size-touch);
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.taxTotal {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.taxTotal strong {
+  font-size: 30px;
+  line-height: 40px;
+}
+
+.close:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* 큰 금액 아래의 정확한 값 */
+.exact {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 누르면 상세 금액이 열리는 요약 카드 */
+button.summary {
+  width: 100%;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+button.summary:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.summaryHead {
+  display: flex;
+  justify-content: space-between;
+}

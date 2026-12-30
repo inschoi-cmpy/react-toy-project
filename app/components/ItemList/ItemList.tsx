@@ -9,7 +9,7 @@ import formStyles from './../ItemForm/ItemForm.module.css';
 import { formatWithDayjs, formatDDay } from '../../util/DateUtil';
 import { getTargetDate, isOngoing } from '../../util/ItemUtil';
 
-import { CATEGORY, CategoryKey } from '../../constants/category';
+import { CATEGORY } from '../../constants/category';
 
 import type { Item } from '../../types/item';
 

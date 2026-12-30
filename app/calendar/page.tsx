@@ -7,6 +7,7 @@ import styles from '../components/Calendar/Calendar.module.css';
 import { formatDate, addDate, getCalendarDays, getMonth, getDate, isSameDate } from '../util/DateUtil';
 import { saveJsonToLocalStorage } from '../util/LocalStorageUtil';
 import { useItemList, useToday } from '../util/useLocalStorage';
+import { isItemOnDate } from '../util/ItemUtil';
 import { TODO_LIST_STORAGE_KEY } from '../constants/storagekey';
 
 import IconButton from '../components/Button/IconButton';
@@ -17,16 +18,7 @@ import BottomNav from '../components/BottomNav/BottomNav';
 import type { Item } from '../types/item';
 import Link from 'next/link';
 
-export function isItemOnDate(item:Item, date:string): boolean{
-  const startDate = item.type === 'task' ? item.dueDate : item.startDate;
-  const endDate = item.type === 'task' ? item.dueDate : (item.endDate || item.startDate);
-  
-  if(!startDate || !endDate) return false;
-  
-  return date >= startDate && date <= endDate;
-}
-
-export default function ItemFormPage() {
+export default function CalendarPage() {
   const modalRef = useRef<HTMLDialogElement>(null); //modal
   const today = useToday();
   const itemList = useItemList();
