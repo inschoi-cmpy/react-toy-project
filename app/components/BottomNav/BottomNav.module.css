@@ -1,4 +1,4 @@
-/* 공통: 하단 탭 (홈, 캘린더, 일정, 설정 화면) */
+/* 공통: 하단 탭 (홈, 캘린더, 일정, 대출, 설정 화면) */
 .bottomNav {
   position: fixed;
   z-index: 10;
@@ -6,7 +6,7 @@
   bottom: 0;
   left: 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   max-width: 480px;
   height: calc(var(--height-bottom-nav) + env(safe-area-inset-bottom));
   margin: 0 auto;
